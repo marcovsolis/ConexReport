@@ -1,0 +1,12 @@
+services:
+  conexreport:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file: .env
+    volumes:
+      - conexreport-data:/app/data   # el token de Xero sobrevive a reinicios
+    restart: unless-stopped
+
+volumes:
+  conexreport-data:
